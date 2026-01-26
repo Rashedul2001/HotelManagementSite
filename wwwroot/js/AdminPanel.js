@@ -48,14 +48,14 @@ document.addEventListener("DOMContentLoaded", () => {
         
         // Move button to right side of sidebar and change to close icon
         this.classList.remove("left-4");
-        this.classList.add("left-[13rem]"); // Position it clearly to the right of the 12rem sidebar
+        this.classList.add("left-32"); // Position it clearly to the right of the 12rem sidebar
         this.innerHTML = CLOSE_ICON;
       } else {
         if (sidebarMobile) sidebarMobile.classList.remove("open");
         if (mobileOverlay) mobileOverlay.classList.add("hidden");
         
         // Move button back to original position and change to hamburger icon
-        this.classList.remove("left-[13rem]");
+        this.classList.remove("left-32");
         this.classList.add("left-4");
         this.innerHTML = HAMBURGER_ICON;
       }

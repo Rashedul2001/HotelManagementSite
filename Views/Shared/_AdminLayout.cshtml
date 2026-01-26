@@ -26,9 +26,11 @@
         class="z-[70] fixed left-4 top-4 rounded-lg border border-white/30 bg-white/90 p-2 shadow-xl backdrop-blur-sm transition-all duration-300 hover:bg-white lg:hidden">
         @await Html.PartialAsync("Icons/MobileBarIcon", "h-4 w-4 text-gray-700")
     </button>
+    @* TODO: There is a z-index problem in the whole project. Mistake I made using AI.  *@
 
     <!-- Mobile Overlay -->
-    <div id="mobile-overlay" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-sm lg:hidden"></div>
+    @* currently don't need this *@
+    @* <div id="mobile-overlay" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-sm lg:hidden"></div> *@
 
     @await Html.PartialAsync("Partials/_Sidebar")
 
