@@ -13,7 +13,7 @@ builder.Services.AddDbContext<HotelAuthDbContext>(Options => Options.UseSqlServe
 builder.Services.AddDbContext<HotelDbContext>(Options => Options.UseSqlServer(builder.Configuration.GetConnectionString("HotelConnection")));
 // this is needed to add the identity services to the application so that we can Inject UserManager and RoleManager in our controllers and repositories
 // this is needed for DI
-builder.Services.AddIdentity<IdentityUser, IdentityRole>().AddEntityFrameworkStores<HotelAuthDbContext>().AddDefaultTokenProviders(); 
+builder.Services.AddIdentity<IdentityUser, IdentityRole>().AddEntityFrameworkStores<HotelAuthDbContext>().AddDefaultTokenProviders();
 
 
 builder.Services.AddScoped<IAuthAccountRepository, AuthAccountRepository>();
@@ -68,10 +68,10 @@ builder.Services.AddAuthentication()
         .AddLinkedIn(Options =>
         {
             builder.Configuration.GetSection("AuthenticationOptions:LinkedIn").Bind(Options);
-        //     Options.Scope.Add("r_liteprofile");
-        //     Options.Scope.Add("r_emailaddress");
-        //    Options.ClaimActions.MapJsonKey("profilePicture", "profilePicture");//currently this is not working, but it is needed to get the profile picture
-        //     Options.ClaimActions.MapJsonKey("emailAddress", "emailAddress", "email");
+            //     Options.Scope.Add("r_liteprofile");
+            //     Options.Scope.Add("r_emailaddress");
+            //    Options.ClaimActions.MapJsonKey("profilePicture", "profilePicture");//currently this is not working, but it is needed to get the profile picture
+            //     Options.ClaimActions.MapJsonKey("emailAddress", "emailAddress", "email");
 
             // Set the UserInformationEndpoint to retrieve profile data
             // This URL often returns the actual JSON with profile information
@@ -116,8 +116,8 @@ builder.Services.AddAuthentication()
 
 builder.Services.ConfigureApplicationCookie(options =>
 {
-    options.LoginPath = "/Account/LogIn"; 
-    options.LogoutPath = "/Account/LogOut"; 
+    options.LoginPath = "/Account/LogIn";
+    options.LogoutPath = "/Account/LogOut";
     options.AccessDeniedPath = "/Account/AccessDenied";
     options.ExpireTimeSpan = TimeSpan.FromDays(1); // this is needed to set the cookie expiration time, if you want to use remember me functionality
     options.SlidingExpiration = true; // this is needed to reset the cookie expiration time it will reset if refreshed 
@@ -141,7 +141,7 @@ if (!app.Environment.IsDevelopment())
     app.UseHsts();
 }
 
-app.UseHttpsRedirection(); 
+app.UseHttpsRedirection();
 app.UseStatusCodePagesWithRedirects("/Home/NotFound?code={0}");
 app.UseStaticFiles(); // this line is needed to serve static files like css, js, images, etc.  need to be before UseRouting
 app.MapStaticAssets();
