@@ -1,6 +1,18 @@
+/* For Tailwind CSS */
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* For FlowBite  */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+@import "flowbite/src/themes/default";
+@plugin "flowbite/plugin";
+@source "../node_modules/flowbite";
+
+
+
+
+/* site.css content: */
 
 @font-face {
     font-family: "curly";
@@ -39,8 +51,9 @@ body {
 }
 
 .dark .glass-effect {
-    background-color: rgba(30, 41, 59, 0.4); /* darker glass */
-    box-shadow: 0 8px 32px 0 rgba(0,0,0,0.37);
+    background-color: rgba(30, 41, 59, 0.4);
+    /* darker glass */
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
 }
 
 .img {
@@ -75,7 +88,9 @@ body {
 /*Page Loader Styles*/
 
 @keyframes bounceSmooth {
-    0%, 100% {
+
+    0%,
+    100% {
         transform: translateY(0);
         opacity: 0.6;
     }
@@ -91,35 +106,42 @@ body {
     width: 1rem;
     height: 1rem;
     border-radius: 50%;
-    animation: bounceSmooth 0.8s ease-in-out infinite; /* Faster cycle */
-    background: #3b82f6; /* blue-500 by default */
+    animation: bounceSmooth 0.8s ease-in-out infinite;
+    /* Faster cycle */
+    background: #3b82f6;
+    /* blue-500 by default */
 }
 
-    /* Rainbow colors with synced delays */
-    .loader-dot:nth-child(1) {
-        background-color: #ef4444; /* red-500 */
-        animation-delay: 0s;
-    }
+/* Rainbow colors with synced delays */
+.loader-dot:nth-child(1) {
+    background-color: #ef4444;
+    /* red-500 */
+    animation-delay: 0s;
+}
 
-    .loader-dot:nth-child(2) {
-        background-color: #f59e0b; /* amber-500 */
-        animation-delay: 0.16s;
-    }
+.loader-dot:nth-child(2) {
+    background-color: #f59e0b;
+    /* amber-500 */
+    animation-delay: 0.16s;
+}
 
-    .loader-dot:nth-child(3) {
-        background-color: #10b981; /* emerald-500 */
-        animation-delay: 0.32s;
-    }
+.loader-dot:nth-child(3) {
+    background-color: #10b981;
+    /* emerald-500 */
+    animation-delay: 0.32s;
+}
 
-    .loader-dot:nth-child(4) {
-        background-color: #3b82f6; /* blue-500 */
-        animation-delay: 0.48s;
-    }
+.loader-dot:nth-child(4) {
+    background-color: #3b82f6;
+    /* blue-500 */
+    animation-delay: 0.48s;
+}
 
-    .loader-dot:nth-child(5) {
-        background-color: #8b5cf6; /* violet-500 */
-        animation-delay: 0.64s;
-    } 
+.loader-dot:nth-child(5) {
+    background-color: #8b5cf6;
+    /* violet-500 */
+    animation-delay: 0.64s;
+}
 
 
 /* Custom DashBoard Styles and Helpers */

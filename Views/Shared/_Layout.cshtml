@@ -1,46 +1,49 @@
-﻿@* //this is layout cshtml *@
+﻿@* //this is Main layout cshtml *@
 @using Microsoft.AspNetCore.Identity;
 @using System.Security.Claims;
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
-	<meta charset="utf-8" />
-	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-	<title>@ViewData["Title"] - Hotel_Rose</title>
+    <title>@ViewData["Title"] - Hotel_Rose</title>
 
-	<link rel="icon" type="image/svg" href="~/icons/HotelRoseIcon.svg" />
+    <link rel="icon" type="image/svg" href="~/icons/HotelRoseIcon.svg" />
 
-	<link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
-	<link rel="stylesheet" href="~/css/output.css" asp-append-version="true" />
-	<link rel="stylesheet" href="~/css/HeaderStyle.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/output.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/HeaderStyle.css" asp-append-version="true" />
 
-	@await RenderSectionAsync("Styles", required: false)
+    @await RenderSectionAsync("Styles", required: false)
 
 </head>
 
 <body class="bg-white text-black dark:bg-gray-950 dark:text-white">
-	@await Html.PartialAsync("Partials/_PageLoader")
-	@await Html.PartialAsync("Partials/Header")
+    @await Html.PartialAsync("Partials/_PageLoader")
+    @await Html.PartialAsync("Partials/Header")
 
-	<div class="container mx-auto">
-		<main role="main" class="pb-3">
-			@RenderBody()
-		</main>
-	</div>
+    <div class="container mx-auto">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
 
-	@await Html.PartialAsync("Partials/Toast") @*Toast for user login registration clarification and notifications*@
-	@await Html.PartialAsync("Partials/Footer")
+    @await Html.PartialAsync("Partials/Toast") @*Toast for user login registration clarification and notifications*@
+    @await Html.PartialAsync("Partials/Footer")
 
-	<input type="hidden" id="modalTrigger" value="@TempData["Info"]" /> @* this is used to trigger the modals*@
+    <input type="hidden" id="modalTrigger" value="@TempData["Info"]" /> @* this is used to trigger the modals*@
 
-	<script src="~/lib/jquery/dist/jquery.min.js"></script>
-	<script src="~/js/site.js" asp-append-version="true"></script>
-	<script src="~/js/toast.js"></script>
-	<script src="~/js/HeaderScript.js" asp-append-version="true"></script>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    <script src="~/js/toast.js"></script>
+    <script src="~/js/HeaderScript.js" asp-append-version="true"></script>
 
-	@await RenderSectionAsync("Scripts", required: false)
+    @* for FlowBite *@
+    <script src="../path/to/flowbite/dist/flowbite.min.js"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
 
 
 

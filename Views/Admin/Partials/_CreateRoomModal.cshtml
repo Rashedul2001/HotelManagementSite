@@ -1,39 +1,36 @@
 ﻿<!-- Create Room Modal -->
 <div id="createRoomModal" class="modal-backdrop fixed inset-0 z-50 hidden items-center justify-center">
-    <div class="modal-content mx-4 max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-2xl border border-white/30 bg-white/90 p-8 shadow-2xl backdrop-blur-xl">
+    <div
+        class="modal-content mx-4 max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-2xl border border-white/30 bg-white/90 p-8 shadow-2xl backdrop-blur-xl">
         <div class="mb-6 flex items-center justify-between">
-            <h2 class="bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-2xl font-bold text-transparent">
-                @await Html.PartialAsync("Icons/BedIcon", "mr-2")
+            <h2
+                class="flex items-center bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-2xl font-bold text-transparent">
+                <img src="/icons/sleeping.png" alt="Sleeping in Bed" class="h-6 w-6 mr-2">
                 Create New Room
             </h2>
-            <button onclick="closeModal('createRoomModal')" class="text-gray-500 transition-colors duration-200 hover:text-gray-700">
-                @await Html.PartialAsync("Icons/CloseIcon", "text-xl")
+            <button onclick="closeModal('createRoomModal')"
+                class="text-gray-500 transition-colors duration-200 hover:text-gray-700">
+                <img src="/icons/close.png" alt="close button" class="h-6 w-6">
             </button>
         </div>
-        
-        <form id="createRoomForm" onsubmit="event.preventDefault(); submitForm('createRoomForm', '/Home/CreateRoom', 'createRoomModal');">
-            <div class="space-y-4">
-                <!-- Error Message Container -->
-                <div class="error-message hidden rounded-xl border border-red-400 bg-red-100 px-4 py-3 text-red-700"></div>
-                
+
+        <form id="createRoomForm"
+            onsubmit="event.preventDefault(); submitForm('createRoomForm', '/Home/CreateRoom', 'createRoomModal');"
+            class="">
+            <!-- Error Message Container -->
+            <div class="error-message hidden rounded-xl border border-red-400 bg-red-100 px-4 py-3 text-red-700">
+            </div>
+            <div class="grid grid-cols-2 gap-4">
                 <!-- Room Number and Floor -->
-                <div class="grid grid-cols-2 gap-4">
-                    <div>
-                        <label class="form-label" for="roomNumber">
-                            <i class="fas fa-door-open mr-1"></i>
-                            Room Number
-                        </label>
-                        <input type="text" id="roomNumber" name="Number" required class="form-input" placeholder="e.g., 101" />
-                    </div>
-                    <div>
-                        <label class="form-label" for="roomFloor">
-                            <i class="fas fa-building mr-1"></i>
-                            Floor
-                        </label>
-                        <input type="number" id="roomFloor" name="Floor" required min="1" class="form-input" placeholder="1" />
-                    </div>
+                <div>
+                    <label class="form-label" for="roomNameNumber">
+                        <i class="fas fa-door-open mr-1"></i>
+                        Room Number
+                    </label>
+                    <input type="text" id="roomNameNumber" name="NameNumber" required class="form-input"
+                        placeholder="e.g., 101" />
                 </div>
-                
+
                 <!-- Room Type -->
                 <div>
                     <label class="form-label" for="roomType">
@@ -48,9 +45,9 @@
                         <option value="Presidential">Presidential</option>
                     </select>
                 </div>
-                
+
                 <!-- Status -->
-                <div>
+                <div class="hidden">
                     <label class="form-label" for="roomStatus">
                         <i class="fas fa-info-circle mr-1"></i>
                         Status
@@ -62,36 +59,92 @@
                         <option value="Maintenance">Maintenance</option>
                     </select>
                 </div>
-                
+
                 <!-- Price and Capacity -->
-                <div class="grid grid-cols-2 gap-4">
-                    <div>
-                        <label class="form-label" for="roomPrice">
-                            <i class="fas fa-dollar-sign mr-1"></i>
-                            Price per Night
-                        </label>
-                        <input type="number" id="roomPrice" name="Price" required min="0.01" step="0.01" class="form-input" placeholder="120.00" />
-                    </div>
-                    <div>
-                        <label class="form-label" for="roomCapacity">
-                            <div class="mr-1">@await Html.PartialAsync("Icons/UsersIcon","")</div>
-                            Capacity
-                        </label>
-                        <input type="number" id="roomCapacity" name="Capacity" required min="1" class="form-input" placeholder="2" />
-                    </div>
-                </div>
-                
-                <!-- Amenities -->
                 <div>
+                    <label class="form-label" for="roomPrice">
+                        <i class="fas fa-dollar-sign mr-1"></i>
+                        Price per Night
+                    </label>
+                    <input type="number" id="roomPrice" name="Price" required min="10.00" step="10.00"
+                        class="form-input" placeholder="120.00" />
+                </div>
+                <div>
+                    <label class="form-label" for="discount">
+                        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 inline">
+                            <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                            <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+                            <g id="SVGRepo_iconCarrier">
+                                <path
+                                    d="M3 3C3.39922 3.5978 4.14539 4 5 4C5.85461 4 6.60078 3.5978 7 3C7.29941 2.4022 7.85904 2 8.5 2C9.14096 2 9.70059 2.4022 10 3C10.3992 3.5978 11.1454 4 12 4C12.8546 4 13.6008 3.5978 14 3C14.2994 2.4022 14.859 2 15.5 2C16.141 2 16.7006 2.4022 17 3C17.3992 3.5978 18.1454 4 19 4C19.8546 4 20.6008 3.5978 21 3V21C20.6008 20.4022 19.8546 20 19 20C18.1454 20 17.3992 20.4022 17 21C16.7006 21.5978 16.141 22 15.5 22C14.859 22 14.2994 21.5978 14 21C13.6008 20.4022 12.8546 20 12 20C11.1454 20 10.3992 20.4022 10 21C9.70059 21.5978 9.14096 22 8.5 22C7.85904 22 7.29941 21.5978 7 21C6.60078 20.4022 5.85461 20 5 20C4.14539 20 3.39922 20.4022 3 21V3Z"
+                                    stroke="#333333" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                </path>
+                                <path d="M12 6.5L12 17.2" stroke="#333333" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round"></path>
+                                <path
+                                    d="M15 7.79999H10.944C9.87036 7.79999 9 8.74019 9 9.89999C9 11.0598 9.87036 12 10.944 12H12.9231C14.0701 12 15 12.9402 15 14.1C15 15.2598 14.0701 16.2 12.9231 16.2H9"
+                                    stroke="#333333" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                </path>
+                            </g>
+                        </svg>
+                        Discount Price
+                    </label>
+                    <input type="number" id="discount" name="Discount" required min="0.00" step="10.00"
+                        class="form-input" placeholder="20.00" />
+                </div>
+                <div>
+                    <label class="form-label" for="roomCapacity">
+                        <div class="flex gap-2 items-center">
+                            <img src="/icons/users.png" alt="users icon" class="h-5 w-5">
+                            Capacity
+                        </div>
+                    </label>
+                    <input type="number" id="roomCapacity" name="Capacity" required min="1" max="4" class="form-input"
+                        placeholder="2" />
+                </div>
+                <div>
+                    <label class="form-label " for="multiple_files">
+                        <div class="flex items-center justify-start">
+                            <svg class="w-1/12 h-auto mr-1" fill="#000000" viewBox="0 0 32 32" version="1.1"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                                <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+                                <g id="SVGRepo_iconCarrier">
+                                    <title>image</title>
+                                    <path
+                                        d="M0 26.016q0 2.496 1.76 4.224t4.256 1.76h20q2.464 0 4.224-1.76t1.76-4.224v-20q0-2.496-1.76-4.256t-4.224-1.76h-20q-2.496 0-4.256 1.76t-1.76 4.256v20zM4 26.016v-20q0-0.832 0.576-1.408t1.44-0.608h20q0.8 0 1.408 0.608t0.576 1.408v20q0 0.832-0.576 1.408t-1.408 0.576h-20q-0.832 0-1.44-0.576t-0.576-1.408zM6.016 24q0 0.832 0.576 1.44t1.408 0.576h16q0.832 0 1.408-0.576t0.608-1.44v-0.928q-0.224-0.448-1.12-2.688t-1.6-3.584-1.28-2.112q-0.544-0.576-1.12-0.608t-1.152 0.384-1.152 1.12-1.184 1.568-1.152 1.696-1.152 1.6-1.088 1.184-1.088 0.448q-0.576 0-1.664-1.44-0.16-0.192-0.48-0.608-1.12-1.504-1.6-1.824-0.768-0.512-1.184 0.352-0.224 0.512-0.928 2.24t-1.056 2.56v0.64zM6.016 9.024q0 1.248 0.864 2.112t2.112 0.864 2.144-0.864 0.864-2.112-0.864-2.144-2.144-0.864-2.112 0.864-0.864 2.144z">
+                                    </path>
+                                </g>
+                            </svg>
+                            Upload Room Images
+                        </div>
+                    </label>
+                    <input class="form-input" id="multiple_files" type="file" multiple>
+
+                </div>
+
+                <!-- Amenities -->
+                <div class="col-span-2">
                     <label class="form-label" for="roomAmenities">
                         <i class="fas fa-star mr-1"></i>
                         Amenities
                     </label>
-                    <input type="text" id="roomAmenities" name="AmenitiesString" class="form-input" placeholder="WiFi, AC, TV, Mini Bar (comma separated)" />
+                    <input type="text" id="roomAmenities" name="AmenitiesString" class="form-input"
+                        placeholder="WiFi, AC, TV, Mini Bar (comma separated)" />
                     <p class="mt-1 text-sm text-gray-500">Enter amenities separated by commas</p>
                 </div>
+                <div class="col-span-2 row-span-2">
+                    <label class="form-label" for="roomDescription">
+                        <img src="/icons/description.png" alt="Description Icon"
+                            class="min-w-5 aspect-square inline w-[5%] mr-1">
+                        Description
+                    </label>
+                    <textarea id="roomDescription" name="Description" class="form-input"
+                        placeholder="Enter room description"></textarea>
+                    <p class="mt-1 text-sm text-gray-500">Enter a brief description of the room</p>
+                </div>
             </div>
-            
+
             <!-- Form Actions -->
             <div class="mt-8 flex justify-end space-x-3">
                 <button type="button" onclick="closeModal('createRoomModal')" class="btn-secondary">
@@ -103,6 +156,7 @@
                     Create Room
                 </button>
             </div>
+
         </form>
     </div>
 </div>
